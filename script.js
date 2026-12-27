@@ -54,9 +54,21 @@ const I18N = {
     faq_2_a: "不要です。ただし「PHASEDRIFT by Vivit」などと入れていただけると、とても励みになります！",
     faq_3_q: "どのソフトで使えますか？",
     faq_3_a: "一般的な TrueType フォント（.ttf）なので、Photoshop / Illustrator / PowerPoint / AviUtl / Premiere Pro などカスタムフォント対応ソフトであればそのまま使えます。",
-    faq_4_q: "制作にAIは使っていますか？",
-    faq_4_a: "プログラム実装の補助としてGeminiを使用し、デザイン設計・各文字の調整・最終確認は制作者（Vivit）が手動で行っています。",
+    faq_4_q: "支払い方法には何がありますか？",
+    faq_4_a: "BOOTHが対応している決済方法（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済など）をご利用いただけます。詳細はBOOTHの購入画面でご確認ください。",
+    faq_5_q: "領収書は発行されますか？",
+    faq_5_a: "購入後の注文詳細やBOOTHの購入履歴・決済明細を領収書代わりとしてご利用ください。制作者（Vivit）側からの個別発行は行っていません。",
+    faq_6_q: "パソコンを買い替えたら再購入が必要ですか？",
+    faq_6_a: "不要です。同じBOOTHアカウントの購入履歴（ライブラリ）から再ダウンロードして、新しいPCにインストールし直せます（※ご本人様のみ、第三者との共有は不可）。",
+    faq_7_q: "制作にAIは使っていますか？",
+    faq_7_a: "プログラム実装の補助としてGeminiを使用し、デザイン設計・各文字の調整・最終確認は制作者（Vivit）が手動で行っています。",
+    creator_cta_label: "法人・組み込みのご相談",
+    creator_cta_btn: "メールで問い合わせる",
     creator_bio: "作曲・編曲・リミキサー / 日本のトラックメイカー。ハウスやトランスなどクラブミュージックを中心に、個人レーベル「H-K-Sea」や海外レーベルからリリース。M3 / コミックマーケット / Dokomi（独）/ Fancy Frontier（台）/ Comiday（中）など国内外のイベント参加を経て、現在はオンラインを中心に音楽制作とフォント等の創作活動を行っている。",
+    legal_eula: "使用許諾契約（EULA）",
+    legal_privacy: "プライバシーポリシー",
+    legal_refund: "返金ポリシー",
+    legal_tokushoho: "特定商取引法に基づく表記",
     footer_note: "本ページにはフォントファイル（.ttf）は含まれていません。"
   },
   en: {
@@ -114,9 +126,21 @@ const I18N = {
     faq_2_a: "Not required—though crediting \"PHASEDRIFT by Vivit\" is always appreciated!",
     faq_3_q: "Which software is supported?",
     faq_3_a: "Standard TrueType (.ttf) works in Photoshop, Illustrator, PowerPoint, AviUtl, Premiere Pro, and other custom-font software.",
-    faq_4_q: "Was AI used in production?",
-    faq_4_a: "Gemini was used as a coding/implementation helper. Design direction, per-glyph refinements, and final QA were done manually by Vivit.",
+    faq_4_q: "What payment methods are accepted?",
+    faq_4_a: "All payment methods supported by BOOTH (such as credit card, PayPal, Rakuten Pay, bank transfer, and convenience store payment) are available. Please check the BOOTH checkout page for details.",
+    faq_5_q: "Can I get a receipt?",
+    faq_5_a: "Please use your BOOTH order details, purchase history, or payment statement as your receipt. Separate custom receipts are not issued by Vivit.",
+    faq_6_q: "If I get a new PC, do I need to buy it again?",
+    faq_6_a: "No. You can re-download the font anytime from your BOOTH library/order history and install it on your new PC (for your own use only—sharing with others is prohibited).",
+    faq_7_q: "Was AI used in production?",
+    faq_7_a: "Gemini was used as a coding/implementation helper. Design direction, per-glyph refinements, and final QA were done manually by Vivit.",
+    creator_cta_label: "Corporate / Embedding Inquiries",
+    creator_cta_btn: "Contact via Email",
     creator_bio: "Composer, arranger, and trackmaker based in Japan, focused on House, Trance, and club music via personal label H-K-Sea and overseas labels. Past event appearances include M3 & Comiket (Japan), Dokomi (Germany), Fancy Frontier (Taiwan), and Comiday (China). Currently creating music and fonts online.",
+    legal_eula: "EULA",
+    legal_privacy: "Privacy Policy",
+    legal_refund: "Refund Policy",
+    legal_tokushoho: "Legal Notice (Tokushoho)",
     footer_note: "No downloadable font files (.ttf) are hosted on this page."
   }
 };
@@ -243,7 +267,197 @@ document.addEventListener("DOMContentLoaded", () => {
   lb.addEventListener("click", (e) => {
     if (e.target === lb) closeLb();
   });
+  // Legal Modal
+  const legalModal = document.getElementById("legalModal");
+  const legalTitle = document.getElementById("legalModalTitle");
+  const legalBody = document.getElementById("legalModalBody");
+  const legalClose = document.getElementById("legalModalClose");
+
+  const closeLegal = () => {
+    legalModal.hidden = true;
+    legalModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll("[data-legal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-legal");
+      const doc = (LEGAL_DOCS[currentLang] || LEGAL_DOCS.ja)[key];
+      if (!doc) return;
+      legalTitle.textContent = doc.title;
+      legalBody.innerHTML = doc.body;
+      legalModal.hidden = false;
+      legalModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  legalClose.addEventListener("click", closeLegal);
+  legalModal.addEventListener("click", (e) => {
+    if (e.target === legalModal) closeLegal();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lb.hidden) closeLb();
+    if (e.key === "Escape") {
+      if (!lb.hidden) closeLb();
+      if (!legalModal.hidden) closeLegal();
+    }
   });
 });
+
+
+const LEGAL_DOCS = {
+  ja: {
+    eula: {
+      title: "使用許諾契約（EULA）",
+      body: `
+        <p>本契約は、Vivit（以下「制作者」）が提供するデジタルフォント「PHASEDRIFT v1.0」（以下「本フォント」）の利用条件を定めるものです。購入またはダウンロードした時点で、本契約に同意したものとみなします。</p>
+        <h3>1. 個人・同人・インディー利用（商用／非商用OK）</h3>
+        <ul>
+          <li>配信／CDジャケット、フライヤー、ポスター、グッズ、Webサイトへの利用</li>
+          <li>YouTube・SNSサムネイル、MV、リリックビデオ、配信画面への利用</li>
+          <li>文字の変形（成果物としての加工）、アウトライン化、カラー・エフェクト加工</li>
+          <li>インディーゲーム／アプリへの .ttf 組み込み（※単体抽出・再配布不可の形に限る）</li>
+        </ul>
+        <h3>2. 法人・大規模案件</h3>
+        <p>画像・映像などの成果物（ジャケット、MV、告知画像等）としての利用は通常版で問題ありません。商業ゲーム／アプリへのフォントファイル埋め込み、複数端末での一括利用、大規模案件については、事前に <strong>vivit.music@gmail.com</strong> までご相談ください。</p>
+        <h3>3. 禁止事項</h3>
+        <ul>
+          <li>本フォントファイル（.ttf等）そのものの再配布、譲渡、共有、貸与、再販売</li>
+          <li>フォントデータの改変（ファイル自体の書き換え）・抽出、および類似フォントの作成・配布・販売</li>
+          <li>本フォントの文字そのものを、未加工または軽微な変更のみで独占的に商標登録すること</li>
+          <li>違法行為、公序良俗に反する用途、制作者を詐称する用途</li>
+        </ul>
+        <h3>4. クレジット・免責事項</h3>
+        <p>クレジット表記は不要です（「PHASEDRIFT by Vivit」等の記載は大歓迎です）。本フォントの使用により生じた損害・トラブルについて、制作者は一切の責任を負いません。</p>
+        <p class="legal-meta">最終更新日：2026年12月27日 / 制作者：Vivit</p>
+      `
+    },
+    privacy: {
+      title: "プライバシーポリシー",
+      body: `
+        <p>本ページ（PHASEDRIFT 紹介サイト）は、制作者 Vivit が運営しています。</p>
+        <h3>1. 本ページで取り扱う情報</h3>
+        <p>本ページは静的な紹介サイトであり、氏名・住所・クレジットカード情報などの個人情報を直接取得しません。また、アクセス解析ツールや広告トラッキングは使用していません。</p>
+        <p>言語設定（日本語／英語）の切り替え状態を保持するためのみ、お使いのブラウザの <code>localStorage</code> を利用しています。</p>
+        <h3>2. 購入・決済時の個人情報</h3>
+        <p>商品の購入・決済・領収書・ダウンロード管理は外部プラットフォーム（BOOTH / ピクシブ株式会社）上で行われます。購入時に入力される情報は、BOOTHのプライバシーポリシーに従って管理されます。</p>
+        <h3>3. お問い合わせ情報</h3>
+        <p>メール（vivit.music@gmail.com）やSNS経由でお問い合わせいただいた場合、いただいた連絡先・内容は回答および必要なサポート対応のみに利用し、法令に基づく場合を除き第三者へ提供しません。</p>
+        <p class="legal-meta">最終更新日：2026年12月27日 / 運営：Vivit</p>
+      `
+    },
+    refund: {
+      title: "返金ポリシー",
+      body: `
+        <h3>デジタル商品の返品・返金について</h3>
+        <p>「PHASEDRIFT v1.0」はダウンロード販売のデジタルデータであるため、<strong>購入後の返品・返金・キャンセル・交換はお受けできません。</strong></p>
+        <h3>ご購入前の確認事項</h3>
+        <ul>
+          <li>収録文字は英数字・基本記号（全96文字＋スペース）です。日本語（ひらがな・カタカナ・漢字）は収録していません。</li>
+          <li>Windows / Mac 両対応の TrueType（.ttf）形式です。</li>
+          <li>フォントのデザイン・雰囲気・収録文字は、本ページおよびBOOTH商品ページのサンプル画像をご確認ください。</li>
+        </ul>
+        <h3>ファイル破損・不具合があった場合</h3>
+        <p>万が一ZIPファイルが破損している、またはダウンロードできない等の不具合がある場合は、<strong>vivit.music@gmail.com</strong> までご連絡ください。</p>
+        <p class="legal-meta">最終更新日：2026年12月27日 / 販売：Vivit</p>
+      `
+    },
+    tokushoho: {
+      title: "特定商取引法に基づく表記",
+      body: `
+        <table class="legal-table">
+          <tr><th>販売事業者</th><td>Vivit</td></tr>
+          <tr><th>運営統括責任者</th><td>請求があった場合に遅滞なく開示いたします</td></tr>
+          <tr><th>所在地</th><td>請求があった場合に遅滞なく開示いたします</td></tr>
+          <tr><th>電話番号</th><td>請求があった場合に遅滞なく開示いたします</td></tr>
+          <tr><th>メールアドレス</th><td>vivit.music@gmail.com</td></tr>
+          <tr><th>販売URL</th><td><a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a></td></tr>
+          <tr><th>販売価格</th><td>各商品ページに記載（PHASEDRIFT v1.0：¥1,000・税込）</td></tr>
+          <tr><th>商品代金以外の必要料金</th><td>インターネット接続料金、決済方法に応じた各種手数料</td></tr>
+          <tr><th>お支払い方法</th><td>BOOTHが対応する決済方法（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済等）</td></tr>
+          <tr><th>引き渡し時期</th><td>決済完了後、BOOTHの購入履歴（ライブラリ）より即時ダウンロード可能</td></tr>
+          <tr><th>返品・返金・キャンセル</th><td>デジタル商品の性質上、購入後の返品・返金・キャンセルはお受けできません。</td></tr>
+          <tr><th>動作環境</th><td>Windows / Mac（TrueType .ttf 形式に対応したソフトウェア）</td></tr>
+        </table>
+        <p class="legal-meta">最終更新日：2026年12月27日</p>
+      `
+    }
+  },
+  en: {
+    eula: {
+      title: "End User License Agreement (EULA)",
+      body: `
+        <p>This agreement governs the use of the digital font "PHASEDRIFT v1.0" (the "Font") provided by Vivit (the "Creator"). By purchasing or downloading the Font, you agree to these terms.</p>
+        <h3>1. Personal / Doujin / Indie Use (Commercial & Non-Commercial)</h3>
+        <ul>
+          <li>Digital/CD covers, flyers, posters, merch, and websites</li>
+          <li>YouTube/SNS thumbnails, MVs, lyric videos, and stream overlays</li>
+          <li>Styling, outlining, coloring, effects, and visual distortion inside final outputs</li>
+          <li>Embedding .ttf files in indie games/apps (must not be extractable standalone)</li>
+        </ul>
+        <h3>2. Corporate / Large-Scale Use</h3>
+        <p>Static/video outputs (covers, MVs, promos) are covered by the standard pack. For commercial game/app font embedding, multi-seat licensing, or large-scale projects, please contact <strong>vivit.music@gmail.com</strong> in advance.</p>
+        <h3>3. Prohibited Actions</h3>
+        <ul>
+          <li>Redistributing, transferring, sharing, lending, or reselling the font files (.ttf)</li>
+          <li>Modifying/extracting font file data or distributing derivative/lookalike fonts</li>
+          <li>Exclusive trademarking of raw unmodified glyphs as a logo</li>
+          <li>Illegal use, offensive content, or misrepresenting the Creator</li>
+        </ul>
+        <h3>4. Credit & Disclaimer</h3>
+        <p>Credit is optional (though "PHASEDRIFT by Vivit" is always appreciated). The Creator assumes no liability for any damages or issues arising from use of the Font.</p>
+        <p class="legal-meta">Last updated: December 27, 2026 / Creator: Vivit</p>
+      `
+    },
+    privacy: {
+      title: "Privacy Policy",
+      body: `
+        <p>This page (PHASEDRIFT product site) is operated by Vivit.</p>
+        <h3>1. Data on This Site</h3>
+        <p>This is a static showcase site and does not directly collect personal information, payment details, or analytics/advertising cookies. Browser <code>localStorage</code> is used only to remember your JP/EN language toggle.</p>
+        <h3>2. Purchases & Checkout</h3>
+        <p>Purchases, payments, receipts, and file downloads are handled by BOOTH (pixiv Inc.) under BOOTH's own privacy policy.</p>
+        <h3>3. Inquiries</h3>
+        <p>Information sent via email (vivit.music@gmail.com) or social media is used solely to respond to your inquiry and provide support, and is never shared with third parties except as required by law.</p>
+        <p class="legal-meta">Last updated: December 27, 2026 / Operator: Vivit</p>
+      `
+    },
+    refund: {
+      title: "Refund Policy",
+      body: `
+        <h3>All Sales Final</h3>
+        <p>Due to the nature of downloadable digital products, <strong>all sales of PHASEDRIFT v1.0 are final. Refunds, returns, exchanges, and cancellations are not available after purchase.</strong></p>
+        <h3>Before You Purchase</h3>
+        <ul>
+          <li>Includes 96 Latin characters, digits, and basic symbols + space (no Japanese/CJK characters).</li>
+          <li>Standard TrueType (.ttf) format compatible with Windows and Mac.</li>
+          <li>Please inspect the glyph specimen and mockups before buying.</li>
+        </ul>
+        <h3>Corrupted or Missing Files</h3>
+        <p>If your downloaded ZIP file is corrupted or inaccessible, please contact <strong>vivit.music@gmail.com</strong>.</p>
+        <p class="legal-meta">Last updated: December 27, 2026 / Seller: Vivit</p>
+      `
+    },
+    tokushoho: {
+      title: "Specified Commercial Transactions Act Notice (Japan)",
+      body: `
+        <table class="legal-table">
+          <tr><th>Seller</th><td>Vivit</td></tr>
+          <tr><th>Responsible Person</th><td>Disclosed without delay upon request</td></tr>
+          <tr><th>Address</th><td>Disclosed without delay upon request</td></tr>
+          <tr><th>Phone</th><td>Disclosed without delay upon request</td></tr>
+          <tr><th>Email</th><td>vivit.music@gmail.com</td></tr>
+          <tr><th>Sales URL</th><td><a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a></td></tr>
+          <tr><th>Price</th><td>Listed on the product page (PHASEDRIFT v1.0: ¥1,000, tax included)</td></tr>
+          <tr><th>Additional Fees</th><td>Internet connection fees and any payment-method fees</td></tr>
+          <tr><th>Payment Methods</th><td>Supported BOOTH methods (credit card, PayPal, Rakuten Pay, bank transfer, convenience store, etc.)</td></tr>
+          <tr><th>Delivery Timing</th><td>Available for immediate download from your BOOTH library after payment</td></tr>
+          <tr><th>Returns / Refunds</th><td>No returns, refunds, or cancellations after purchase due to digital download nature</td></tr>
+          <tr><th>Environment</th><td>Windows / Mac (software supporting TrueType .ttf fonts)</td></tr>
+        </table>
+        <p class="legal-meta">Last updated: December 27, 2026</p>
+      `
+    }
+  }
+};

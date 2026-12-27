@@ -252,8 +252,20 @@
             <p data-i18n="faq_3_a">一般的な TrueType フォント（.ttf）なので、Photoshop / Illustrator / PowerPoint / AviUtl / Premiere Pro などカスタムフォント対応ソフトであればそのまま使えます。</p>
           </details>
           <details class="glass-card">
-            <summary data-i18n="faq_4_q">制作にAIは使っていますか？</summary>
-            <p data-i18n="faq_4_a">プログラム実装の補助としてGeminiを使用し、デザイン設計・各文字の調整・最終確認は制作者（Vivit）が手動で行っています。</p>
+            <summary data-i18n="faq_4_q">支払い方法には何がありますか？</summary>
+            <p data-i18n="faq_4_a">BOOTHが対応している決済方法（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済など）をご利用いただけます。詳細はBOOTHの購入画面でご確認ください。</p>
+          </details>
+          <details class="glass-card">
+            <summary data-i18n="faq_5_q">領収書は発行されますか？</summary>
+            <p data-i18n="faq_5_a">購入後の注文詳細やBOOTHの購入履歴・決済明細を領収書代わりとしてご利用ください。制作者（Vivit）側からの個別発行は行っていません。</p>
+          </details>
+          <details class="glass-card">
+            <summary data-i18n="faq_6_q">パソコンを買い替えたら再購入が必要ですか？</summary>
+            <p data-i18n="faq_6_a">不要です。同じBOOTHアカウントの購入履歴（ライブラリ）から再ダウンロードして、新しいPCにインストールし直せます（※ご本人様のみ、第三者との共有は不可）。</p>
+          </details>
+          <details class="glass-card">
+            <summary data-i18n="faq_7_q">制作にAIは使っていますか？</summary>
+            <p data-i18n="faq_7_a">プログラム実装の補助としてGeminiを使用し、デザイン設計・各文字の調整・最終確認は制作者（Vivit）が手動で行っています。</p>
           </details>
         </div>
       </div>
@@ -278,7 +290,8 @@
             </div>
           </div>
           <div class="creator-cta">
-            <a class="btn btn-primary btn-lg" href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" data-i18n="cta_booth_short">BOOTHで入手する</a>
+            <p class="creator-cta-label" data-i18n="creator_cta_label">法人・組み込みのご相談</p>
+            <a class="btn btn-secondary btn-md" href="mailto:vivit.music@gmail.com" data-i18n="creator_cta_btn">メールで問い合わせる</a>
           </div>
         </div>
       </div>
@@ -286,11 +299,30 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Vivit — PHASEDRIFT v1.0</p>
-      <p data-i18n="footer_note">本ページにはフォントファイル（.ttf）は含まれていません。</p>
+    <div class="container">
+      <div class="footer-legal-links">
+        <button class="footer-link-btn" type="button" data-legal="eula" data-i18n="legal_eula">使用許諾契約（EULA）</button>
+        <button class="footer-link-btn" type="button" data-legal="privacy" data-i18n="legal_privacy">プライバシーポリシー</button>
+        <button class="footer-link-btn" type="button" data-legal="refund" data-i18n="legal_refund">返金ポリシー</button>
+        <button class="footer-link-btn" type="button" data-legal="tokushoho" data-i18n="legal_tokushoho">特定商取引法に基づく表記</button>
+      </div>
+      <div class="footer-inner">
+        <p>© 2026 Vivit — PHASEDRIFT v1.0</p>
+        <p data-i18n="footer_note">本ページにはフォントファイル（.ttf）は含まれていません。</p>
+      </div>
     </div>
   </footer>
+
+  <!-- Legal Info Modal -->
+  <div id="legalModal" class="legal-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="legal-modal-panel">
+      <div class="legal-modal-head">
+        <h2 id="legalModalTitle"></h2>
+        <button id="legalModalClose" class="legal-modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" hidden aria-hidden="true">
