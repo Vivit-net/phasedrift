@@ -13,7 +13,7 @@ const I18N = {
     pill_3: "商用・同人OK / クレジット任意",
     cta_booth: "BOOTHで購入する（¥1,000）",
     cta_booth_short: "BOOTHで入手する",
-    cta_gumroad: "Gumroad（$10 / 準備中）",
+    cta_gumroad: "Gumroadで購入する（$10）",
     hero_note: "※Windows / Mac 両対応（.ttf形式）。日本語（ひらがな・カタカナ・漢字）は収録していません。",
     zoom_hint: "クリックで拡大",
     concept_1_title: "リキッドカーブ",
@@ -55,11 +55,11 @@ const I18N = {
     faq_3_q: "どのソフトで使えますか？",
     faq_3_a: "一般的な TrueType フォント（.ttf）なので、Photoshop / Illustrator / PowerPoint / AviUtl / Premiere Pro などカスタムフォント対応ソフトであればそのまま使えます。",
     faq_4_q: "支払い方法には何がありますか？",
-    faq_4_a: "BOOTHが対応している決済方法（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済など）をご利用いただけます。詳細はBOOTHの購入画面でご確認ください。",
+    faq_4_a: "BOOTH（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済など）および Gumroad（クレジットカード等 ※PayPalは非対応）をご利用いただけます。詳細は各購入画面でご確認ください。",
     faq_5_q: "領収書は発行されますか？",
-    faq_5_a: "購入後の注文詳細やBOOTHの購入履歴・決済明細を領収書代わりとしてご利用ください。制作者（Vivit）側からの個別発行は行っていません。",
+    faq_5_a: "BOOTH・Gumroad それぞれの購入履歴・レシートメール・決済明細を領収書代わりとしてご利用ください。制作者（Vivit）側からの個別発行は行っていません。",
     faq_6_q: "パソコンを買い替えたら再購入が必要ですか？",
-    faq_6_a: "不要です。同じBOOTHアカウントの購入履歴（ライブラリ）から再ダウンロードして、新しいPCにインストールし直せます（※ご本人様のみ、第三者との共有は不可）。",
+    faq_6_a: "不要です。購入したBOOTHまたはGumroadの購入履歴（ライブラリ）から再ダウンロードして、新しいPCにインストールし直せます（※ご本人様のみ、第三者との共有は不可）。",
     faq_7_q: "制作にAIは使っていますか？",
     faq_7_a: "プログラム実装の補助としてGeminiを使用し、デザイン設計・各文字の調整・最終確認は制作者（Vivit）が手動で行っています。",
     creator_cta_label: "法人・組み込みのご相談",
@@ -85,7 +85,7 @@ const I18N = {
     pill_3: "Commercial & Indie OK / Credit Optional",
     cta_booth: "Buy on BOOTH (¥1,000)",
     cta_booth_short: "Get on BOOTH",
-    cta_gumroad: "Gumroad ($10 / Coming Soon)",
+    cta_gumroad: "Buy on Gumroad ($10)",
     hero_note: "Windows & Mac compatible (.ttf). Latin characters, digits & basic symbols only (no CJK).",
     zoom_hint: "Click to zoom",
     concept_1_title: "Liquid Curves",
@@ -127,11 +127,11 @@ const I18N = {
     faq_3_q: "Which software is supported?",
     faq_3_a: "Standard TrueType (.ttf) works in Photoshop, Illustrator, PowerPoint, AviUtl, Premiere Pro, and other custom-font software.",
     faq_4_q: "What payment methods are accepted?",
-    faq_4_a: "All payment methods supported by BOOTH (such as credit card, PayPal, Rakuten Pay, bank transfer, and convenience store payment) are available. Please check the BOOTH checkout page for details.",
+    faq_4_a: "BOOTH (credit card, PayPal, Rakuten Pay, bank transfer, convenience store, etc.) and Gumroad (card payments; PayPal is NOT supported on Gumroad). Please check each checkout page for details.",
     faq_5_q: "Can I get a receipt?",
-    faq_5_a: "Please use your BOOTH order details, purchase history, or payment statement as your receipt. Separate custom receipts are not issued by Vivit.",
+    faq_5_a: "Please use the receipt email, order details, or payment statement from BOOTH or Gumroad. Separate custom receipts are not issued by Vivit.",
     faq_6_q: "If I get a new PC, do I need to buy it again?",
-    faq_6_a: "No. You can re-download the font anytime from your BOOTH library/order history and install it on your new PC (for your own use only—sharing with others is prohibited).",
+    faq_6_a: "No. You can re-download the font anytime from your BOOTH or Gumroad library and install it on your new PC (for your own use only—sharing with others is prohibited).",
     faq_7_q: "Was AI used in production?",
     faq_7_a: "Gemini was used as a coding/implementation helper. Design direction, per-glyph refinements, and final QA were done manually by Vivit.",
     creator_cta_label: "Corporate / Embedding Inquiries",
@@ -258,7 +258,7 @@ const LEGAL_DOCS = {
         <p>本ページは静的な紹介サイトであり、氏名・住所・クレジットカード情報などの個人情報を直接取得しません。また、アクセス解析ツールや広告トラッキングは使用していません。</p>
         <p>言語設定（日本語／英語）の切り替え状態を保持するためのみ、お使いのブラウザの <code>localStorage</code> を利用しています。</p>
         <h3>2. 購入・決済時の個人情報</h3>
-        <p>商品の購入・決済・領収書・ダウンロード管理は外部プラットフォーム（BOOTH / ピクシブ株式会社）上で行われます。購入時に入力される情報は、BOOTHのプライバシーポリシーに従って管理されます。</p>
+        <p>商品の購入・決済・領収書・ダウンロード管理は外部プラットフォーム（BOOTH / ピクシブ株式会社、および Gumroad）上で行われます。購入時に入力される情報は、各サービスのプライバシーポリシーに従って管理されます。</p>
         <h3>3. お問い合わせ情報</h3>
         <p>メール（vivit.music@gmail.com）やSNS経由でお問い合わせいただいた場合、いただいた連絡先・内容は回答および必要なサポート対応のみに利用し、法令に基づく場合を除き第三者へ提供しません。</p>
         <p class="legal-meta">最終更新日：2026年12月27日 / 運営：Vivit</p>
@@ -289,11 +289,11 @@ const LEGAL_DOCS = {
           <tr><th>所在地</th><td>請求があった場合に遅滞なく開示いたします</td></tr>
           <tr><th>電話番号</th><td>請求があった場合に遅滞なく開示いたします</td></tr>
           <tr><th>メールアドレス</th><td>vivit.music@gmail.com</td></tr>
-          <tr><th>販売URL</th><td><a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a></td></tr>
-          <tr><th>販売価格</th><td>各商品ページに記載（PHASEDRIFT v1.0：¥1,000・税込）</td></tr>
+          <tr><th>販売URL</th><td>BOOTH：<a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a><br />Gumroad：<a href="https://vivitmusic.gumroad.com/l/mtyld" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://vivitmusic.gumroad.com/l/mtyld</a></td></tr>
+          <tr><th>販売価格</th><td>BOOTH：¥1,000（税込） / Gumroad：$10</td></tr>
           <tr><th>商品代金以外の必要料金</th><td>インターネット接続料金、決済方法に応じた各種手数料</td></tr>
-          <tr><th>お支払い方法</th><td>BOOTHが対応する決済方法（クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済等）</td></tr>
-          <tr><th>引き渡し時期</th><td>決済完了後、BOOTHの購入履歴（ライブラリ）より即時ダウンロード可能</td></tr>
+          <tr><th>お支払い方法</th><td>BOOTH：クレジットカード、PayPal、楽天ペイ、銀行振込、コンビニ決済等<br />Gumroad：クレジットカード等（※PayPalは非対応）</td></tr>
+          <tr><th>引き渡し時期</th><td>決済完了後、BOOTH / Gumroad の購入履歴（ライブラリ）より即時ダウンロード可能</td></tr>
           <tr><th>返品・返金・キャンセル</th><td>デジタル商品の性質上、購入後の返品・返金・キャンセルはお受けできません。</td></tr>
           <tr><th>動作環境</th><td>Windows / Mac（TrueType .ttf 形式に対応したソフトウェア）</td></tr>
         </table>
@@ -334,7 +334,7 @@ const LEGAL_DOCS = {
         <h3>1. Data on This Site</h3>
         <p>This is a static showcase site and does not directly collect personal information, payment details, or analytics/advertising cookies. Browser <code>localStorage</code> is used only to remember your JP/EN language toggle.</p>
         <h3>2. Purchases & Checkout</h3>
-        <p>Purchases, payments, receipts, and file downloads are handled by BOOTH (pixiv Inc.) under BOOTH's own privacy policy.</p>
+        <p>Purchases, payments, receipts, and file downloads are handled by BOOTH (pixiv Inc.) and Gumroad under each platform's own privacy policy.</p>
         <h3>3. Inquiries</h3>
         <p>Information sent via email (vivit.music@gmail.com) or social media is used solely to respond to your inquiry and provide support, and is never shared with third parties except as required by law.</p>
         <p class="legal-meta">Last updated: December 27, 2026 / Operator: Vivit</p>
@@ -365,11 +365,11 @@ const LEGAL_DOCS = {
           <tr><th>Address</th><td>Disclosed without delay upon request</td></tr>
           <tr><th>Phone</th><td>Disclosed without delay upon request</td></tr>
           <tr><th>Email</th><td>vivit.music@gmail.com</td></tr>
-          <tr><th>Sales URL</th><td><a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a></td></tr>
-          <tr><th>Price</th><td>Listed on the product page (PHASEDRIFT v1.0: ¥1,000, tax included)</td></tr>
+          <tr><th>Sales URL</th><td>BOOTH: <a href="https://h-k-sea.booth.pm/items/9539126" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://h-k-sea.booth.pm/items/9539126</a><br />Gumroad: <a href="https://vivitmusic.gumroad.com/l/mtyld" target="_blank" rel="noopener" style="color:#00dcff;text-decoration:underline;">https://vivitmusic.gumroad.com/l/mtyld</a></td></tr>
+          <tr><th>Price</th><td>BOOTH: ¥1,000 (tax incl.) / Gumroad: $10</td></tr>
           <tr><th>Additional Fees</th><td>Internet connection fees and any payment-method fees</td></tr>
-          <tr><th>Payment Methods</th><td>Supported BOOTH methods (credit card, PayPal, Rakuten Pay, bank transfer, convenience store, etc.)</td></tr>
-          <tr><th>Delivery Timing</th><td>Available for immediate download from your BOOTH library after payment</td></tr>
+          <tr><th>Payment Methods</th><td>BOOTH: credit card, PayPal, Rakuten Pay, bank transfer, convenience store, etc.<br />Gumroad: card payments (PayPal is NOT supported)</td></tr>
+          <tr><th>Delivery Timing</th><td>Available for immediate download from your BOOTH / Gumroad library after payment</td></tr>
           <tr><th>Returns / Refunds</th><td>No returns, refunds, or cancellations after purchase due to digital download nature</td></tr>
           <tr><th>Environment</th><td>Windows / Mac (software supporting TrueType .ttf fonts)</td></tr>
         </table>
