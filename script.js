@@ -223,89 +223,6 @@ function updateGenre(genreKey) {
   });
 }
 
-// Init
-document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search);
-  const urlLang = params.get("lang");
-  let saved = null;
-  try {
-    saved = localStorage.getItem("phasedrift_lang");
-  } catch (e) {}
-  const initialLang = urlLang === "en" || urlLang === "ja" ? urlLang : (saved === "en" ? "en" : "ja");
-  applyLang(initialLang);
-
-  document.getElementById("langToggle").addEventListener("click", () => {
-    applyLang(currentLang === "ja" ? "en" : "ja");
-  });
-
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => updateGenre(btn.getAttribute("data-genre")));
-  });
-
-  // Lightbox
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightboxImg");
-  const lbCap = document.getElementById("lightboxCaption");
-  const lbClose = document.getElementById("lightboxClose");
-
-  const closeLb = () => {
-    lb.hidden = true;
-    lb.setAttribute("aria-hidden", "true");
-    lbImg.src = "";
-  };
-
-  document.querySelectorAll(".zoomable").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      lbImg.src = btn.getAttribute("data-zoom");
-      lbCap.textContent = btn.getAttribute("data-caption") || "";
-      lb.hidden = false;
-      lb.setAttribute("aria-hidden", "false");
-    });
-  });
-
-  lbClose.addEventListener("click", closeLb);
-  lb.addEventListener("click", (e) => {
-    if (e.target === lb) closeLb();
-  });
-  // Legal Modal
-  const legalModal = document.getElementById("legalModal");
-  const legalTitle = document.getElementById("legalModalTitle");
-  const legalBody = document.getElementById("legalModalBody");
-  const legalClose = document.getElementById("legalModalClose");
-
-  const closeLegal = () => {
-    legalModal.hidden = true;
-    legalModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  };
-
-  document.querySelectorAll("[data-legal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-legal");
-      const doc = (LEGAL_DOCS[currentLang] || LEGAL_DOCS.ja)[key];
-      if (!doc) return;
-      legalTitle.textContent = doc.title;
-      legalBody.innerHTML = doc.body;
-      legalModal.hidden = false;
-      legalModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    });
-  });
-
-  legalClose.addEventListener("click", closeLegal);
-  legalModal.addEventListener("click", (e) => {
-    if (e.target === legalModal) closeLegal();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (!lb.hidden) closeLb();
-      if (!legalModal.hidden) closeLegal();
-    }
-  });
-});
-
-
 const LEGAL_DOCS = {
   ja: {
     eula: {
@@ -461,3 +378,85 @@ const LEGAL_DOCS = {
     }
   }
 };
+
+// Init
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("phasedrift_lang");
+  } catch (e) {}
+  const initialLang = urlLang === "en" || urlLang === "ja" ? urlLang : (saved === "en" ? "en" : "ja");
+  applyLang(initialLang);
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    applyLang(currentLang === "ja" ? "en" : "ja");
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => updateGenre(btn.getAttribute("data-genre")));
+  });
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCaption");
+  const lbClose = document.getElementById("lightboxClose");
+
+  const closeLb = () => {
+    lb.hidden = true;
+    lb.setAttribute("aria-hidden", "true");
+    lbImg.src = "";
+  };
+
+  document.querySelectorAll(".zoomable").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lbImg.src = btn.getAttribute("data-zoom");
+      lbCap.textContent = btn.getAttribute("data-caption") || "";
+      lb.hidden = false;
+      lb.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) closeLb();
+  });
+  // Legal Modal
+  const legalModal = document.getElementById("legalModal");
+  const legalTitle = document.getElementById("legalModalTitle");
+  const legalBody = document.getElementById("legalModalBody");
+  const legalClose = document.getElementById("legalModalClose");
+
+  const closeLegal = () => {
+    legalModal.hidden = true;
+    legalModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll("[data-legal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-legal");
+      const doc = (LEGAL_DOCS[currentLang] || LEGAL_DOCS.ja)[key];
+      if (!doc) return;
+      legalTitle.textContent = doc.title;
+      legalBody.innerHTML = doc.body;
+      legalModal.hidden = false;
+      legalModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  legalClose.addEventListener("click", closeLegal);
+  legalModal.addEventListener("click", (e) => {
+    if (e.target === legalModal) closeLegal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!lb.hidden) closeLb();
+      if (!legalModal.hidden) closeLegal();
+    }
+  });
+});
