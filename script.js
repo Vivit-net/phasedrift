@@ -464,3 +464,336 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// === PHASEDRIFT 3D CYBER-LIQUID BACKGROUND ===
+(function initPhasedrift3D() {
+  const canvas = document.getElementById("bg3d");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const PALETTES = {
+    liquid:   { primary: [0, 220, 255],  secondary: [115, 255, 195], accent: [77, 124, 255] },
+    trance:   { primary: [185, 76, 255], secondary: [77, 124, 255],  accent: [0, 220, 255] },
+    hardcore: { primary: [255, 58, 92],  secondary: [255, 153, 85],  accent: [185, 76, 255] },
+    house:    { primary: [255, 85, 184], secondary: [255, 210, 120], accent: [77, 124, 255] }
+  };
+
+  let curP = PALETTES.liquid.primary.slice();
+  let curS = PALETTES.liquid.secondary.slice();
+  let curA = PALETTES.liquid.accent.slice();
+  let tgtP = PALETTES.liquid.primary.slice();
+  let tgtS = PALETTES.liquid.secondary.slice();
+  let tgtA = PALETTES.liquid.accent.slice();
+
+  function setTargetPalette(key) {
+    const pal = PALETTES[key] || PALETTES.liquid;
+    tgtP = pal.primary;
+    tgtS = pal.secondary;
+    tgtA = pal.accent;
+  }
+
+  // Hook into genre tabs so the 3D scene smoothly shifts hue on click
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setTargetPalette(btn.getAttribute("data-genre"));
+    });
+  });
+
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, DPR = 1;
+  let mouseX = 0, mouseY = 0;
+  let targetMX = 0, targetMY = 0;
+  let scrollY = 0, smoothScroll = 0;
+  let rafId = 0;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(W * DPR));
+    canvas.height = Math.max(1, Math.floor(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("pointermove", (e) => {
+    targetMX = (e.clientX / Math.max(1, W) - 0.5) * 2;
+    targetMY = (e.clientY / Math.max(1, H) - 0.5) * 2;
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    scrollY = window.scrollY || window.pageYOffset || 0;
+  }, { passive: true });
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function rgba(c, a) {
+    return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")";
+  }
+
+  // 3D chamfered razor-slit prism rings (echoing PHASEDRIFT 45° cut & slit design)
+  const PRISMS = [
+    { x: -3.2, y:  0.9, z:  4.6, r: 1.15, rx: 0.45, ry: 0.25, rz: 0.30, sx: 0.20, sy: 0.32, sz: 0.14, hue: 0, slit: 0.22 },
+    { x:  3.4, y: -0.7, z:  6.0, r: 1.45, rx: 0.90, ry: 1.10, rz: 0.10, sx:-0.16, sy: 0.24, sz: 0.18, hue: 1, slit: 0.18 },
+    { x:  0.2, y:  1.4, z:  8.8, r: 2.35, rx: 1.15, ry: 0.35, rz: 0.65, sx: 0.08, sy:-0.14, sz: 0.12, hue: 2, slit: 0.14 },
+    { x: -4.6, y: -1.5, z:  9.5, r: 1.65, rx: 0.30, ry: 0.70, rz: 1.20, sx: 0.22, sy: 0.18, sz:-0.20, hue: 1, slit: 0.24 },
+    { x:  4.8, y:  1.8, z: 11.4, r: 1.90, rx: 0.65, ry: 0.15, rz: 0.45, sx:-0.14, sy:-0.20, sz: 0.10, hue: 0, slit: 0.20 },
+    { x: -0.6, y: -0.9, z: 13.5, r: 3.10, rx: 1.00, ry: 0.50, rz: 0.05, sx: 0.05, sy: 0.10, sz:-0.08, hue: 2, slit: 0.16 }
+  ];
+
+  // High-speed depth streaks / cyber dust particles
+  const PARTICLES = [];
+  for (let i = 0; i < 64; i++) {
+    PARTICLES.push({
+      x: (Math.sin(i * 12.9898) * 43758.5453 % 1) * 14 - 7,
+      y: (Math.sin(i * 78.233)  * 19341.123  % 1) * 8 - 4,
+      z: (i / 64) * 15 + 1.4,
+      speed: 0.8 + (i % 7) * 0.28,
+      size: 1.0 + (i % 4) * 0.55,
+      hue: i % 3
+    });
+  }
+
+  function rotate3D(px, py, pz, rx, ry, rz) {
+    // Rotate X
+    let y1 = py * Math.cos(rx) - pz * Math.sin(rx);
+    let z1 = py * Math.sin(rx) + pz * Math.cos(rx);
+    let x1 = px;
+    // Rotate Y
+    let x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+    let z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+    let y2 = y1;
+    // Rotate Z
+    let x3 = x2 * Math.cos(rz) - y2 * Math.sin(rz);
+    let y3 = x2 * Math.sin(rz) + y2 * Math.cos(rz);
+    return [x3, y3, z2];
+  }
+
+  function project(x, y, z, camX, camY, fov) {
+    const dz = z;
+    if (dz <= 0.15) return null;
+    const s = fov / dz;
+    return [W * 0.5 + (x - camX) * s, H * 0.52 + (y - camY) * s, s];
+  }
+
+  function getColor(idx) {
+    if (idx === 1) return curS;
+    if (idx === 2) return curA;
+    return curP;
+  }
+
+  function drawFrame(t) {
+    // Smooth color & input interpolation
+    const cEase = reducedMotion ? 1 : 0.045;
+    for (let i = 0; i < 3; i++) {
+      curP[i] = lerp(curP[i], tgtP[i], cEase);
+      curS[i] = lerp(curS[i], tgtS[i], cEase);
+      curA[i] = lerp(curA[i], tgtA[i], cEase);
+    }
+
+    mouseX = lerp(mouseX, targetMX, reducedMotion ? 1 : 0.05);
+    mouseY = lerp(mouseY, targetMY, reducedMotion ? 1 : 0.05);
+    smoothScroll = lerp(smoothScroll, scrollY, reducedMotion ? 1 : 0.06);
+
+    const fov = Math.min(W, H) * 0.72;
+    const camX = mouseX * 0.65;
+    const camY = mouseY * 0.35 - Math.sin(smoothScroll * 0.0012) * 0.25;
+    const scrollPhase = smoothScroll * 0.004;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle horizon radial aura
+    const grad = ctx.createRadialGradient(
+      W * (0.5 - mouseX * 0.06), H * (0.50 - mouseY * 0.05), 10,
+      W * 0.5, H * 0.5, Math.max(W, H) * 0.65
+    );
+    grad.addColorStop(0, rgba(curP, 0.11));
+    grad.addColorStop(0.45, rgba(curS, 0.045));
+    grad.addColorStop(1, "rgba(5, 9, 20, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 1. Infinite Perspective Synth-Floor Grid
+    const floorY = 2.65;
+    const zMin = 1.6;
+    const zMax = 18.0;
+    const gridTravel = (t * 1.15 + scrollPhase * 1.6) % 1.0;
+
+    ctx.lineWidth = 1;
+    // Longitudinal lines
+    for (let gx = -9; gx <= 9; gx += 1.5) {
+      const p1 = project(gx, floorY, zMin, camX, camY, fov);
+      const p2 = project(gx, floorY, zMax, camX, camY, fov);
+      if (!p1 || !p2) continue;
+      const g = ctx.createLinearGradient(p1[0], p1[1], p2[0], p2[1]);
+      const edgeFade = Math.max(0.08, 1 - Math.abs(gx) / 11);
+      g.addColorStop(0, rgba(curP, 0.22 * edgeFade));
+      g.addColorStop(0.65, rgba(curA, 0.09 * edgeFade));
+      g.addColorStop(1, rgba(curS, 0.0));
+      ctx.strokeStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+      ctx.stroke();
+    }
+    // Horizontal rushing depth lines
+    for (let i = 0; i < 16; i++) {
+      const z = zMin + ((i - gridTravel + 16) % 16) * ((zMax - zMin) / 16);
+      const pL = project(-10.5, floorY, z, camX, camY, fov);
+      const pR = project( 10.5, floorY, z, camX, camY, fov);
+      if (!pL || !pR) continue;
+      const alpha = Math.pow(1 - (z - zMin) / (zMax - zMin), 1.6) * 0.22;
+      ctx.strokeStyle = rgba(i % 2 === 0 ? curP : curA, alpha);
+      ctx.beginPath();
+      ctx.moveTo(pL[0], pL[1]);
+      ctx.lineTo(pR[0], pR[1]);
+      ctx.stroke();
+    }
+
+    // 2. Dual Symmetrical 3D Harmonic Liquid Waveforms
+    for (let w = 0; w < 2; w++) {
+      const col = w === 0 ? curP : curS;
+      const sign = w === 0 ? 1 : -1;
+      const zWave = w === 0 ? 7.2 : 9.4;
+      const pts = 56;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= pts; i++) {
+        const u = i / pts;
+        const x = (u - 0.5) * 16;
+        const env = Math.sin(u * Math.PI);
+        const y = sign * (0.28 + Math.sin(u * 10 - t * (1.6 + w * 0.5) + scrollPhase) * 0.55 * env)
+                + Math.cos(u * 19 + t * 1.1) * 0.14 * env;
+        const p = project(x, y, zWave + Math.sin(u * 4 + t * 0.7) * 0.6, camX, camY, fov);
+        if (!p) continue;
+        if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
+        else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.strokeStyle = rgba(col, w === 0 ? 0.30 : 0.20);
+      ctx.lineWidth = w === 0 ? 1.8 : 1.3;
+      ctx.stroke();
+    }
+
+    // 3. Floating 3D Chamfered Octagonal Razor-Slit Prisms
+    PRISMS.forEach((pr, idx) => {
+      const rx = pr.rx + t * pr.sx + mouseY * 0.22;
+      const ry = pr.ry + t * pr.sy + mouseX * 0.28;
+      const rz = pr.rz + t * pr.sz + scrollPhase * 0.18;
+      const floatY = pr.y + Math.sin(t * 0.75 + idx * 1.3) * 0.28;
+      const col = getColor(pr.hue);
+
+      // Build chamfered octagon split into 2 floating half-arcs (slit gap!)
+      const segs = 8;
+      const outer = [];
+      const inner = [];
+      for (let i = 0; i < segs; i++) {
+        const ang = (i / segs) * Math.PI * 2 + Math.PI / 8;
+        const cx = Math.cos(ang);
+        const cy = Math.sin(ang);
+        const ro = rotate3D(cx * pr.r, cy * pr.r, 0, rx, ry, rz);
+        const ri = rotate3D(cx * pr.r * 0.74, cy * pr.r * 0.74, 0, rx, ry, rz);
+        outer.push(project(pr.x + ro[0], floatY + ro[1], pr.z + ro[2], camX, camY, fov));
+        inner.push(project(pr.x + ri[0], floatY + ri[1], pr.z + ri[2], camX, camY, fov));
+      }
+
+      const depthAlpha = Math.max(0.16, Math.min(0.46, 2.8 / pr.z));
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = rgba(col, depthAlpha);
+
+      // Draw outer & inner chamfered segments with signature razor slit gaps
+      for (let i = 0; i < segs; i++) {
+        if (i === 1 || i === 5) continue; // twin diagonal slit gaps
+        const j = (i + 1) % segs;
+        if (!outer[i] || !outer[j] || !inner[i] || !inner[j]) continue;
+
+        ctx.beginPath();
+        ctx.moveTo(outer[i][0], outer[i][1]);
+        ctx.lineTo(outer[j][0], outer[j][1]);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(inner[i][0], inner[i][1]);
+        ctx.lineTo(inner[j][0], inner[j][1]);
+        ctx.stroke();
+
+        // Translucent facet rib
+        if (i % 2 === 0) {
+          ctx.fillStyle = rgba(col, depthAlpha * 0.14);
+          ctx.beginPath();
+          ctx.moveTo(outer[i][0], outer[i][1]);
+          ctx.lineTo(outer[j][0], outer[j][1]);
+          ctx.lineTo(inner[j][0], inner[j][1]);
+          ctx.lineTo(inner[i][0], inner[i][1]);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // Connect slit end-caps for sharp geometric silhouette
+      [1, 5].forEach((s) => {
+        const n = (s + 1) % segs;
+        ctx.strokeStyle = rgba(col, depthAlpha * 0.85);
+        if (outer[s] && inner[s]) {
+          ctx.beginPath();
+          ctx.moveTo(outer[s][0], outer[s][1]);
+          ctx.lineTo(inner[s][0], inner[s][1]);
+          ctx.stroke();
+        }
+        if (outer[n] && inner[n]) {
+          ctx.beginPath();
+          ctx.moveTo(outer[n][0], outer[n][1]);
+          ctx.lineTo(inner[n][0], inner[n][1]);
+          ctx.stroke();
+        }
+      });
+    });
+
+    // 4. Depth-Stretched Cyber Light Streaks / Sparks
+    PARTICLES.forEach((pt) => {
+      const zNow = ((pt.z - t * pt.speed * 1.15 - scrollPhase * 0.9) % 15 + 15) % 15 + 1.4;
+      const zPrev = zNow + 0.36;
+      const p1 = project(pt.x, pt.y, zNow, camX, camY, fov);
+      const p2 = project(pt.x, pt.y, zPrev, camX, camY, fov);
+      if (!p1 || !p2) return;
+      const a = Math.max(0.08, Math.min(0.68, (1 - zNow / 16.5) * 0.72));
+      const col = getColor(pt.hue);
+
+      ctx.strokeStyle = rgba(col, a * 0.72);
+      ctx.lineWidth = Math.max(0.8, pt.size * (p1[2] / 120));
+      ctx.beginPath();
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+      ctx.stroke();
+
+      ctx.fillStyle = rgba(col, a);
+      ctx.beginPath();
+      ctx.arc(p1[0], p1[1], Math.max(0.8, pt.size * (p1[2] / 180)), 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  let start = performance.now();
+  function loop(now) {
+    const t = (now - start) * 0.001;
+    drawFrame(t);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  if (reducedMotion) {
+    drawFrame(0);
+  } else {
+    rafId = requestAnimationFrame(loop);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else {
+        start = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+  }
+})();

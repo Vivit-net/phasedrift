@@ -1,6 +1,6 @@
 :root {
   --bg: #050914;
-  --bg-elev: rgba(13, 22, 42, 0.78);
+  --bg-elev: rgba(10, 18, 38, 0.62);
   --line: rgba(0, 220, 255, 0.22);
   --line-soft: rgba(140, 190, 255, 0.16);
   --text: #eef4ff;
@@ -43,14 +43,25 @@ img {
   height: auto;
 }
 
+
+.bg-3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -3;
+  display: block;
+}
+
 .bg-grid {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -2;
   background-image:
-    linear-gradient(rgba(100, 195, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 195, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(100, 195, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 195, 255, 0.022) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -60,7 +71,7 @@ img {
   height: 520px;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.24;
+  opacity: 0.16;
   pointer-events: none;
   z-index: -1;
 }
@@ -88,7 +99,7 @@ img {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(14px);
-  background: rgba(5, 9, 20, 0.78);
+  background: rgba(5, 9, 20, 0.72);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -295,7 +306,7 @@ img {
   font-size: 0.74rem;
   font-weight: 700;
   color: #eaf6ff;
-  background: rgba(5, 9, 20, 0.78);
+  background: rgba(5, 9, 20, 0.72);
   border: 1px solid var(--line);
   padding: 4px 10px;
   border-radius: 999px;
@@ -326,7 +337,8 @@ img {
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
   padding: 22px 24px;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .cards-3 {
